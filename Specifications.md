@@ -5,6 +5,9 @@ Carte graphique : Circuit graphique intégré
 Mémoire totale : 16 Go DDR4-3 200MHz (SODIMM)
 Disque dur : Aucun
 
+VM 
+ProxMox > Installation Lien
+
 
 ConBee II - ZigBee Dongle
 
