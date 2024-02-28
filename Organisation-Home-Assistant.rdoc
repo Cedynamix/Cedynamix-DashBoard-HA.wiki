@@ -1,0 +1,85 @@
+L'avantage et le problème dans home assistant et c'est aussi ce qui fait sa force, c'est d'être mulitprotocole et de permettre ddans son interface d'agrémenter une mutitude d'information de différent capteurs.
+
+Mais cela peut vite complexifier la structure de nos cartes.
+
+J'ai personnellement decidé de créer des sensor personnalisé dans qui regroupe la totalité des infos dont j'ai besoin pour alimenter mes cartes avaec les données dont j'ai besoin.
+
+=== Structure:
+
+`# xxxxxx-Card
+  - platform: template
+    sensors:
+      xxxxx_card:
+        unique_id: sensor.xxxxxx
+        friendly_name: xxxxxx
+        icon_template: mdi:xxxxxx
+        value_template: >-
+          {{states.xxxxxxxx.state}}
+        attribute_templates:
+            color: >-
+              xxxxxx
+            label: >-
+              xxxxxx
+            unit: >-
+              xxxxxx
+            info1: >-
+              xxxxxx
+            show_entity_picture: true/false
+            entity_picture: >-
+              xxxxxx`
+
+=== Exemple
+
+`# AQI-Card
+  - platform: template
+    sensors:
+      aqi_card:
+        unique_id: sensor.aqi_card
+        friendly_name: AQI
+        icon_template: mdi:molecule
+        value_template: >-
+          {{states.sensor.air_quality_index_2.state}}
+        attribute_templates:
+            color: >-
+              {% if states.sensor.air_quality_index_2.state | round(0) <= 50 %} 
+                var(--label-badge-green)
+              {% elif states.sensor.air_quality_index_2.state | round(0) <= 100 %}
+                var(--label-badge-yellow)
+              {% elif states.sensor.air_quality_index_2.state | round(0) <= 150 %} 
+                var(--label-badge-orange)
+              {% elif states.sensor.air_quality_index_2.state | round(0) <= 200 %} 
+                pink
+              {% elif states.sensor.air_quality_index_2.state | round(0) <= 300 %} 
+                purple
+              {% elif states.sensor.air_quality_index_2.state | round(0) > 300 %}
+                var(--label-badge-red)
+              {% endif %}
+            label: >-
+              {% if states.sensor.air_quality_index_2.state | round(0) <= 50 %}
+                Bon
+              {% elif states.sensor.air_quality_index_2.state | round(0) <= 100 %}
+                Modéré
+              {% elif states.sensor.air_quality_index_2.state | round(0) <= 150 %}
+                Malsain pour gens sensibles
+              {% elif states.sensor.air_quality_index_2.state | round(0) <= 200 %}
+                Mauvais pour la santé
+              {% elif states.sensor.air_quality_index_2.state | round(0) <= 300 %} 
+                Très malsain
+              {% elif states.sensor.air_quality_index_2.state | round(0) > 300 %}
+                Dangeureux
+              {% endif %}
+            info1: >-
+              {% set aqi = states('sensor.air_quality_index_2') | round (0) %}
+              {% set ozone = states('sensor.ozone_o3_2') | round (0) %}
+              {% set pm25 = states('sensor.particulate_matter_pm25_2') | round (0) %}
+              {% set pm10 = states('sensor.particulate_matter_pm10_2') | round (0) %}
+              {% set nitro = states('sensor.nitrogen_dioxide_no2_2') | round (0) %}
+              {% if aqi == ozone %}
+                {{state_attr('sensor.ozone_o3_2','friendly_name')}}
+              {% elif aqi == pm25 %}
+                {{state_attr('sensor.particulate_matter_pm25_2','friendly_name')}} 
+              {% elif aqi == pm10 %}
+                {{state_attr('sensor.particulate_matter_pm10_2','friendly_name')}}
+              {% elif aqi == nitro %}
+                {{state_attr('sensor.nitrogen_dioxide_no2_2','friendly_name')}} 
+              {% endif %}`
